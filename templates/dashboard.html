@@ -1,0 +1,106 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Student DB{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <span class="eyebrow">OVERVIEW</span>
+        <h1>Dashboard</h1>
+        <p>Overview of the student database and academic records.</p>
+    </div>
+    <a href="{{ url_for('student_list') }}" class="button button-primary">
+        View students
+    </a>
+</div>
+
+<div class="stat-grid">
+    <article class="stat-card">
+        <span class="stat-label">Total students</span>
+        <strong class="stat-value">{{ students }}</strong>
+        <span class="stat-note">Student records</span>
+    </article>
+
+    <article class="stat-card">
+        <span class="stat-label">Subjects</span>
+        <strong class="stat-value">{{ subjects }}</strong>
+        <span class="stat-note">Registered subjects</span>
+    </article>
+
+    <article class="stat-card">
+        <span class="stat-label">Marks records</span>
+        <strong class="stat-value">{{ marks }}</strong>
+        <span class="stat-note">Subject-wise records</span>
+    </article>
+
+    <article class="stat-card">
+        <span class="stat-label">Attendance records</span>
+        <strong class="stat-value">{{ attendance }}</strong>
+        <span class="stat-note">Subject-wise records</span>
+    </article>
+</div>
+
+<div class="content-grid">
+    <section class="panel">
+        <div class="panel-heading">
+            <div>
+                <span class="eyebrow">DATABASE SUMMARY</span>
+                <h2>Students by section</h2>
+            </div>
+        </div>
+
+        {% for item in sections %}
+        <div class="section-row">
+            <span>{{ item.section }}</span>
+            <div class="section-track">
+                <div class="section-fill"
+                     style="width: {{ (item.total / 80 * 100)|round }}%">
+                </div>
+            </div>
+            <strong>{{ item.total }}</strong>
+        </div>
+        {% else %}
+        <p class="empty-state">No student records found.</p>
+        {% endfor %}
+    </section>
+
+    <section class="panel">
+        <span class="eyebrow">QUICK ACCESS</span>
+        <h2>Database operations</h2>
+
+        <div class="quick-links">
+            <a href="{{ url_for('student_list') }}" class="quick-link">
+                <span>01</span>
+                <div>
+                    <strong>Student records</strong>
+                    <small>Search and manage student details</small>
+                </div>
+            </a>
+
+            <a href="{{ url_for('assistant') }}" class="quick-link">
+                <span>02</span>
+                <div>
+                    <strong>Query assistant</strong>
+                    <small>Retrieve information from the database</small>
+                </div>
+            </a>
+
+            <a href="{{ url_for('analytics') }}" class="quick-link">
+                <span>03</span>
+                <div>
+                    <strong>Academic analytics</strong>
+                    <small>View marks and section summaries</small>
+                </div>
+            </a>
+        </div>
+    </section>
+</div>
+
+<p class="data-note">
+    The current database contains fictional sample records created
+    for academic demonstration.
+</p>
+
+{% endblock %}

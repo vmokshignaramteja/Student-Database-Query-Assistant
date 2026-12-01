@@ -1,0 +1,50 @@
+
+{% extends "base.html" %}
+{% block title %}Attendance | Student DB{% endblock %}
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <span class="eyebrow">ACADEMIC RECORDS</span>
+        <h1>Attendance</h1>
+        <p>Subject-wise student attendance percentages.</p>
+    </div>
+</div>
+
+<section class="panel table-panel">
+    <div class="table-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>Roll No.</th>
+                    <th>Student</th>
+                    <th>Subject</th>
+                    <th>Attended</th>
+                    <th>Total classes</th>
+                    <th>Percentage</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in records %}
+                <tr>
+                    <td>{{ row.roll_no }}</td>
+                    <td class="student-name">{{ row.full_name }}</td>
+                    <td>{{ row.subject_name }}</td>
+                    <td>{{ row.attended_classes }}</td>
+                    <td>{{ row.total_classes }}</td>
+                    <td>
+                        <span class="percentage-tag
+                            {% if row.percentage < 75 %}low{% else %}normal{% endif %}">
+                            {{ row.percentage }}%
+                        </span>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6" class="empty-state">No attendance records found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+{% endblock %}

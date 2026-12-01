@@ -1,0 +1,48 @@
+
+{% extends "base.html" %}
+{% block title %}Analytics | Student DB{% endblock %}
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <span class="eyebrow">DATABASE REPORTING</span>
+        <h1>Academic Analytics</h1>
+        <p>Summaries calculated from the current sample database.</p>
+    </div>
+</div>
+
+<section class="panel">
+    <h2>Average marks by subject</h2>
+    <div class="table-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>Subject</th>
+                    <th>Average marks</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in averages %}
+                <tr>
+                    <td>{{ row.subject_name }}</td>
+                    <td>{{ row.average_marks }}</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="2">No marks available.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="panel section-analytics">
+    <h2>Students by section</h2>
+    {% for row in sections %}
+    <div class="section-row">
+        <span>{{ row.section }}</span>
+        <strong>{{ row.total }} students</strong>
+    </div>
+    {% endfor %}
+</section>
+
+{% endblock %}

@@ -1,0 +1,68 @@
+
+{% extends "base.html" %}
+{% block title %}Query Assistant | Student DB{% endblock %}
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <span class="eyebrow">DATABASE SEARCH</span>
+        <h1>Query Assistant</h1>
+        <p>Retrieve student information using supported search questions.</p>
+    </div>
+</div>
+
+<section class="panel query-panel">
+    <form method="POST">
+        <label for="question">Enter your question</label>
+        <div class="query-input-row">
+            <input id="question" name="question" required
+                   placeholder="Example: Show students in CSE-2"
+                   autocomplete="off">
+            <button class="button button-primary" type="submit">Search</button>
+        </div>
+    </form>
+
+    <div class="examples">
+        <span>Try these searches:</span>
+        <button type="button" class="example-query" data-query="Show students in CSE-1">Students in CSE-1</button>
+        <button type="button" class="example-query" data-query="Show students below 75 attendance">Attendance below 75%</button>
+        <button type="button" class="example-query" data-query="Show students with marks above 80">Marks above 80</button>
+        <button type="button" class="example-query" data-query="Count total students">Total students</button>
+    </div>
+</section>
+
+{% if message %}
+<section class="panel results-panel">
+    <div class="panel-heading">
+        <h2>Search results</h2>
+        <span class="record-count">{{ message }}</span>
+    </div>
+
+    {% if results %}
+    <div class="table-scroll">
+        <table>
+            <thead>
+                <tr>
+                    {% for key in results[0].keys() %}
+                    <th>{{ key.replace('_',' ')|title }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in results %}
+                <tr>
+                    {% for value in row.values() %}
+                    <td>{{ value }}</td>
+                    {% endfor %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="empty-state">No matching records found.</p>
+    {% endif %}
+</section>
+{% endif %}
+
+{% endblock %}

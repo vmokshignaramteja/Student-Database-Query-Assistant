@@ -1,0 +1,43 @@
+
+{% extends "base.html" %}
+{% block title %}Marks | Student DB{% endblock %}
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <span class="eyebrow">ACADEMIC RECORDS</span>
+        <h1>Marks</h1>
+        <p>Subject-wise marks stored in the database.</p>
+    </div>
+</div>
+
+<section class="panel table-panel">
+    <div class="table-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>Roll No.</th>
+                    <th>Student</th>
+                    <th>Subject</th>
+                    <th>Marks obtained</th>
+                    <th>Maximum marks</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in records %}
+                <tr>
+                    <td>{{ row.roll_no }}</td>
+                    <td class="student-name">{{ row.full_name }}</td>
+                    <td>{{ row.subject_name }}</td>
+                    <td>{{ row.marks_obtained }}</td>
+                    <td>{{ row.max_marks }}</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="5" class="empty-state">No marks found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+{% endblock %}

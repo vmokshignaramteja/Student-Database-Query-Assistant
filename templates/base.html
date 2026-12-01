@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Student Database Query Assistant for academic record management.">
+    <title>{% block title %}Student Database Query Assistant{% endblock %}</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <a href="{{ url_for('dashboard') }}" class="brand">
+                <span class="brand-mark">S</span>
+                <span>
+                    <strong>Student DB</strong>
+                    <small>Query Assistant</small>
+                </span>
+            </a>
+
+            <div class="nav-label">WORKSPACE</div>
+
+            <nav class="navigation">
+                <a href="{{ url_for('dashboard') }}" class="nav-link">
+                    <span class="nav-icon">01</span> Dashboard
+                </a>
+                <a href="{{ url_for('student_list') }}" class="nav-link">
+                    <span class="nav-icon">02</span> Students
+                </a>
+                <a href="{{ url_for('marks_page') }}" class="nav-link">
+                    <span class="nav-icon">03</span> Marks
+                </a>
+                <a href="{{ url_for('attendance_page') }}" class="nav-link">
+                    <span class="nav-icon">04</span> Attendance
+                </a>
+                <a href="{{ url_for('assistant') }}" class="nav-link">
+                    <span class="nav-icon">05</span> Query Assistant
+                </a>
+                <a href="{{ url_for('analytics') }}" class="nav-link">
+                    <span class="nav-icon">06</span> Analytics
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="nav-label">INFORMATION</div>
+                <a href="{{ url_for('privacy') }}" class="footer-link">Privacy Policy</a>
+                <a href="{{ url_for('terms') }}" class="footer-link">Terms & Conditions</a>
+                <div class="sidebar-version">DBMS Academic Project · Group 10</div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <span class="topbar-label">DATABASE MANAGEMENT SYSTEM</span>
+                    <div class="topbar-heading">Student Information Portal</div>
+                </div>
+                <div class="topbar-status">
+                    <span class="status-dot"></span>
+                    Local application
+                </div>
+            </header>
+
+            <section class="page-content">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="flash {{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                {% block content %}{% endblock %}
+            </section>
+
+            <footer class="main-footer">
+                <span>Student Database Query Assistant</span>
+                <span>Academic demonstration project · Group 10</span>
+            </footer>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

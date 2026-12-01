@@ -1,0 +1,78 @@
+
+{% extends "base.html" %}
+{% block title %}Students | Student DB{% endblock %}
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <span class="eyebrow">RECORD MANAGEMENT</span>
+        <h1>Students</h1>
+        <p>Search and manage student information.</p>
+    </div>
+    <a href="{{ url_for('add_student') }}" class="button button-primary">Add student</a>
+</div>
+
+<form method="GET" class="filter-panel">
+    <input type="search" name="search" value="{{ search }}"
+           placeholder="Search by student name...">
+
+    <select name="section">
+        <option value="">All sections</option>
+        {% for sec in ['CSE-1','CSE-2','CSE-3','CSE-4'] %}
+        <option value="{{ sec }}" {% if section == sec %}selected{% endif %}>
+            {{ sec }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <button class="button button-primary" type="submit">Search</button>
+    <a href="{{ url_for('student_list') }}" class="button button-secondary">Reset</a>
+</form>
+
+<section class="panel table-panel">
+    <div class="panel-heading">
+        <h2>Student records</h2>
+        <span class="record-count">{{ students|length }} records shown</span>
+    </div>
+
+    <div class="table-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>Roll No.</th>
+                    <th>Student name</th>
+                    <th>Section</th>
+                    <th>Department</th>
+                    <th>Year</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td>{{ student.roll_no }}</td>
+                    <td class="student-name">{{ student.full_name }}</td>
+                    <td><span class="section-tag">{{ student.section }}</span></td>
+                    <td>{{ student.department }}</td>
+                    <td>{{ student.academic_year }}</td>
+                    <td class="actions">
+                        <a class="text-action"
+                           href="{{ url_for('edit_student', student_id=student.student_id) }}">Edit</a>
+
+                        <form method="POST"
+                              action="{{ url_for('delete_student', student_id=student.student_id) }}"
+                              class="inline-form"
+                              onsubmit="return confirm('Delete this student? Related records may prevent deletion.');">
+                            <button class="text-action danger" type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6" class="empty-state">No matching students found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+{% endblock %}

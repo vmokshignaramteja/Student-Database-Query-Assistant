@@ -1,0 +1,66 @@
+
+{% extends "base.html" %}
+{% block title %}{% if student %}Edit{% else %}Add{% endif %} Student{% endblock %}
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <span class="eyebrow">STUDENT RECORDS</span>
+        <h1>{% if student %}Edit student{% else %}Add student{% endif %}</h1>
+        <p>Enter the student's academic information.</p>
+    </div>
+    <a href="{{ url_for('student_list') }}" class="button button-secondary">Back to students</a>
+</div>
+
+<form method="POST" class="panel form-panel">
+    {% if not student %}
+    <div class="form-group">
+        <label for="roll_no">Roll number</label>
+        <input id="roll_no" name="roll_no" type="number" min="1" required>
+    </div>
+    {% else %}
+    <div class="form-group">
+        <label>Roll number</label>
+        <input value="{{ student.roll_no }}" disabled>
+    </div>
+    {% endif %}
+
+    <div class="form-group">
+        <label for="full_name">Full name</label>
+        <input id="full_name" name="full_name" required maxlength="100"
+               value="{{ student.full_name if student else '' }}">
+    </div>
+
+    <div class="form-group">
+        <label for="section">Section</label>
+        <select id="section" name="section" required>
+            {% for sec in ['CSE-1','CSE-2','CSE-3','CSE-4'] %}
+            <option value="{{ sec }}"
+                {% if student and student.section == sec %}selected{% endif %}>
+                {{ sec }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="department">Department</label>
+        <input id="department" name="department" value="CSE" required>
+    </div>
+
+    <div class="form-group">
+        <label for="academic_year">Academic year</label>
+        <input id="academic_year" name="academic_year" type="number"
+               min="1" max="6"
+               value="{{ student.academic_year if student else 2 }}" required>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="button button-primary">
+            {% if student %}Save changes{% else %}Add student{% endif %}
+        </button>
+        <a href="{{ url_for('student_list') }}" class="button button-secondary">Cancel</a>
+    </div>
+</form>
+
+{% endblock %}
