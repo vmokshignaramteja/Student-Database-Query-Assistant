@@ -335,28 +335,8 @@ The project history describes an 80-student demonstration dataset with 4 subject
 - Add automated tests for routes, permissions, and database operations.
 - Deploy with HTTPS and production-grade configuration.
 
-## 17. Group Details
 
-**Project:** Student Database Query Assistant  
-**Subject:** Database Management Systems (DBMS)  
-**Group:** 10  
-**Roll number range:** 73–80  
-**Submitting student's roll number:** 77  
-
-| Roll number | Group member name |
-|---:|---|
-| 73 | Add member name |
-| 74 | Add member name |
-| 75 | Add member name |
-| 76 | Add member name |
-| 77 | Vaduguru Mokshigna Ram Teja |
-| 78 | Add member name |
-| 79 | Add member name |
-| 80 | Add member name |
-
-**Institution:** Add the official institution name.
-
-## 18. References
+## 17. References
 
 - Flask documentation: https://flask.palletsprojects.com/
 - MySQL documentation: https://dev.mysql.com/doc/
